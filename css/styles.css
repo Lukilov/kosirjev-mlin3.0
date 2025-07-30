@@ -9,14 +9,14 @@ html {
   padding: 0;
 }
 
-/* 2) Barvna paleta */
+/* 2) #8C6D5d paleta */
 :root {
   --bg: #F4E9DC;
-  --prim: #8C6D5A;
+  --prim: #8C6D5d;
   --sec: #A6937B;
   --acc: #D9CAB3;
   --txt: #4D3A2B;
-  --red-earth:  #8C6D5d;
+  --red-earth:  #8C6D5A;
 }
 
 /* 3) Osnovni slog */
