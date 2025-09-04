@@ -10,65 +10,97 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
   <!-- Font Awesome za ikonice -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="icon" href="fotografije/logo1.png" type="image/png">
+  <link rel="icon" href="fotografije/logo.png" type="image/png">
 
-</head>
+  
   <!-- Tvoj glavni stylesheet -->
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/style-vse.css">
+
+  <style>
+    .carousel-slides {
+      position: relative;
+      width: 100%;
+    }
+
+    .carousel-slide {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease-in-out, visibility 0.8s;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+      visibility: visible;
+      position: relative;
+    }
+
+    /* Override .main-nav a.active styling to prevent color/underline */
+    .main-nav a.active {
+      color: inherit;
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body>
 
 
   <!-- 2) Header -->
  <header class="site-header">
-    <div class="header-container">
-      <div class="logo">
-        <a href="index.html">
-          <img src="fotografije/logo.png" alt="Logotip">
-        </a>
-      </div>
-      <nav class="main-nav">
-        <ul>
-          <li><a href="index.html" class="active">Domov</a></li>
-
-          <li class="dropdown">
-            <a href="#">Spoznaj Koširjevino</a>
-            <ul class="dropdown-menu">
-              <li><a href="zgodovina.html">Zgodovina škofjeloškega območja</a></li>
-              <li><a href="utrinki-dediscina.html">Sledi Koširjeve dediščine in Utrinki preteklosti</a></li>
-            </ul>
-          </li>
-
-          <li class="dropdown">
-            <a href="#">Doživi</a>
-            <ul class="dropdown-menu">
-              <li><a href="#">Na meščanskih vrtovih</a></li>
-              <li><a href="#">Na kapučinu pri<br>p. Romualdu</a></li>
-            </ul>
-          </li>
-
-          <li class="dropdown">
-            <a href="#">Odkrij</a>
-            <ul class="dropdown-menu">
-              <li><a href="mlinarstvo.html">Mlinarstvo</a></li>
-              <li><a href="slikar.html">slikar Franc Košir</a></li>
-              <li><a href="arhitektura.html">Arhitekturne posebnosti</a></li>
-              <li><a href="tehnicna.html">Tehnična dediščina</a></li>
-            </ul>
-          </li>
-
-          <li class="dropdown">
-            <a href="dogodki.html">Dogodki</a>
-          </li>
-        </ul>
-      </nav>
+  <div class="header-container">
+    <div class="logo">
+      <a href="index.html">
+        <img src="fotografije/logo.png" alt="Logotip">
+      </a>
     </div>
-  </header>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html" class="active">Domov</a></li>
 
+        <li class="dropdown">
+          <a href="#">Spoznaj</a>
+          <ul class="dropdown-menu">
+            <li><a href="zgodovina.html">Zgodovina škofjeloškega območja</a></li>
+            <li><a href="utrinki-dediscina.html">Sledi Koširjeve dediščine</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#">Doživi</a>
+          <ul class="dropdown-menu">
+            <li><a href="povzdviguj.html">Pogled povzdviguj</a></li>
+            <li><a href="pasjon.html">Škofjeloški pasijon</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#">Odkrij</a>
+          <ul class="dropdown-menu">
+            <li><a href="mlinarstvo.html">Mlinarstvo</a></li>
+            <li><a href="slikar.html">Slikar Franc Košir</a></li>
+            <li><a href="arhitektura.html">Arhitekturne posebnosti</a></li>
+            <li><a href="tehnicna.html">Tehnična dediščina</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+            <a href="#">Dogodki</a>
+            <ul class="dropdown-menu">
+                <li><a href="razstava-kosir.html">Sledi Koširjeve dediščine</a></li>
+                <li><a href="razstava-mlin.html">Mlini na Slovenskem</a></li>
+            </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
   <!-- 3) Hero sekcija -->
   <div class="hero-slider">
   <div class="slide active">
-    <img src="fotografije/slikar.png" class="slide-img" alt="Koširjevina">
+    <img src="fotografije/glavna1.png" class="slide-img" alt="Koširjevina">
     <div class="slide-content">
       <h1>Spoznaj Koširjevino</h1>
       <p>MALEN POD MOSTOM - l. 1309</p>
@@ -77,7 +109,7 @@
   </div>
 
   <div class="slide">
-    <img src="fotografije/slikar.png" class="slide-img" alt="Franc Košir">
+    <img src="fotografije/glavna2.png" class="slide-img" alt="Franc Košir">
     <div class="slide-content">
       <h1>ROJSTNA HIŠA SLIKARJA FRANCA KOŠIRJA</h1>
       <p>Odkrij umetnost preteklosti</p>
@@ -86,7 +118,7 @@
   </div>
 
   <div class="slide">
-    <img src="fotografije/slikar.png" class="slide-img" alt="Meščanski vrt">
+    <img src="fotografije/glavna3.png" class="slide-img" alt="Meščanski vrt">
     <div class="slide-content">
       <h1>Meščanski vrt</h1>
       <p></p>
@@ -98,161 +130,65 @@
   <button class="slider-arrow next">&rarr;</button>
 </div>
 <!-- dogodki -->
-<section class="dogodki-section ">
-  <div class="container">
-    <h2>V ospredju</h2>
-    <p class="subtitle">Aktualni dogodki</p>
+<section class="dogodki-section">
+  <div class="container dogodki-custom-layout">
+    <div class="left-dogodki">
+      <h2>V ospredju</h2>
+      <p class="subtitle">AKTUALNI DOGODKI</p>
+      <div class="dogodki-pattern"></div>
+    </div>
 
-    <div class="carousel">
-      <div class="carousel-track">
-        <!-- Dogodek 1 -->
+    <div class="middle-dogodki">
+      <div class="carousel-slides">
         <div class="carousel-slide active">
           <div class="carousel-image">
-            <img src="fotografije/foto1.png" alt="Fotografske razstave">
-          </div>
-          <div class="carousel-text">
-            <h3>Fotografska razstava – 8. 9. 2025</h3>
-            <p>Na razstavi bodo predstavljena dela lokalnih umetnikov, ki skozi objektiv raziskujejo dediščino, krajino in življenje Koširjevine.</p>
-            <a href="dogodki.html" class="btn">VEČ</a>
+            <img src="fotografije/dogodek3.png" alt="Razstava Sledi Koširjeve dediščine">
           </div>
         </div>
 
-        <!-- Dogodek 2 -->
         <div class="carousel-slide">
           <div class="carousel-image">
             <img src="fotografije/mlincek.png" alt="Mlini na Slovenskem">
           </div>
-          <div class="carousel-text">
-            <h3>Mlini na Slovenskem – 4. 10. 2025</h3>
-            <p>Mlinarska dediščina odseva kulturno identiteto kraja ter prispeva arhitekturno in krajinsko vrednost okolju.</p>
-            <a href="dogodki.html" class="btn">VEČ</a>
-          </div>
         </div>
       </div>
-
-      <button class="carousel-prev">‹</button>
-      <button class="carousel-next">›</button>
     </div>
-  </div>
-</section>
-  <!-- MLINSKO KOLO -->
-  <div class="css-wheel"></div>
 
-  <!-- KMET -->
-  <div class="css-farmer">
-    <div class="head"></div>
-    <div class="body"></div>
-  </div>
-
-  <!-- 4) Aktivnosti v naravi -->
- <section class="aktivnosti-section">
-  <div class="container">
-    <h2>Poišči navdih</h2>
-    <p class="subtitle">Odkri lepote </p>
-
-    <div class="aktivnosti-grid">
-      <div class="aktivnosti-card">
-        <a href="tehnicna.html">
-          <img src="fotografije/samostan.png" alt="Dediščina">
-          <p>Kapucinski samostan</p>
-        </a>
-      </div>
-      <div class="aktivnosti-card">
-        <a href="#">
-          <img src="fotografije/kofetarica.avif" alt="Kraji">
-          <p>Na kapučinu</p>
-        </a>
-      </div>
-      <div class="aktivnosti-card">
-        <a href="dogodki.html">
-          <img src="fotografije/Foto_025.jpg" alt="Ljudje">
-          <p>Razstave</p>
-        </a>
-      </div>
-      <div class="aktivnosti-card">
-        <a href="mlinarstvo.html">
-          <img src="fotografije/vozicek.jpg" alt="Podnebje">
-          <p>Naši rokodelci</p>
-        </a>
-      </div>
-      <div class="aktivnosti-card">
-        <a href="#">
-          <img src="fotografije/pasjon.jpg" alt="Lokalni produkti in spominki">
-          <p>Škofjeloški pasion</p>
-        </a>
-      </div>
-      <div class="aktivnosti-card">
-        <a href="#">
-          <img src="fotografije/star vrt.png" alt="Zelena destinacija">
-          <p>Med vrtovi</p>
-        </a>
+    <div class="right-dogodki">
+      <div class="dogodki-description" id="dogodekOpis">
+        <!-- Besedilo se bo tukaj prikazalo -->
       </div>
     </div>
+
+    
+
+    <button class="carousel-prev">‹</button>
+    <button class="carousel-next">›</button>
   </div>
 </section>
 
-<!-- mail -->
 
-<section class="kontakt-wrapper section">
-  <div class="kontakt-levo">
-    <h2>Kontaktirajte nas</h2>
-    <form class="kontakt-form" action="mailto:tvoj@email.com" method="post" enctype="text/plain">
-      <input type="text" name="ime" placeholder="Ime" required>
-      <input type="email" name="email" placeholder="Vaš email" required>
-      <textarea name="sporocilo" placeholder="Sporočilo" required></textarea>
-      <button type="submit">Pošlji</button>
-    </form>
-  </div>
-  <div class="kontakt-desno">
-    <img src="fotografije/zravnmail.png" alt="Koširjev mlin" />
-  </div>
-</section>
 
-  <!-- 5) Footer -->
-  <footer class="footer-banner">
-    <div class="footer-content">
-      <div class="footer-col">
-        <h4>Stiki</h4>
-        <ul>
-          <li>Poljanska cesta 2, Škofja Loka</li>
-          <li>T: +386 4 517 06 00</li>
-          <li><a href="mailto:info@kosirjevmlin.si">info@kosirjevmlin.si</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Viri</h4>
-        <ul>
-          <li><a href="povezave.html">Diplomske naloge</a></li>
-          <li><a href="povezave.html">Blaznik</a></li>
-          <li><a href="povezave.html">Štukl</a></li>
-        </ul>
-      </div>
-      <div class="footer-col social">
-        <h4>Sledite nam</h4>
-        <a href="#"><i class="fab fa-facebook-f" style="color: var(--txt); margin-right: 1rem;"></i></a>
-        <a href="#"><i class="fab fa-instagram" style="color: var(--txt);"></i></a>
-      </div>
-      <div class="footer-col">
-        <h4>Avtor</h4>
-        <ul>
-          <li>Luka Ilovar</li>
-        </ul>
-      </div>
-    </div>
-  </footer>
+<script>
+  
 
- <script>
-  const dogodkiSlides = document.querySelectorAll('.carousel-slide');
-  const dogodkiNextBtn = document.querySelector('.carousel-next');
-  const dogodkiPrevBtn = document.querySelector('.carousel-prev');
-  let dogodkiCurrent = 0;
-  let dogodkiInterval = setInterval(nextDogodek, 6000);
+  
+
+  function posodobiDogodekOpis(index) {
+    const opisContainer = document.getElementById('dogodekOpis');
+    opisContainer.innerHTML = `
+      <h3>${dogodkiOpisData[index].naslov}</h3>
+      <p>${dogodkiOpisData[index].opis}</p>
+      <a href="${index === 0 ? 'razstava-kosir.html' : 'razstava-mlin.html'}" class="btn">VEČ</a>
+    `;
+  }
 
   function showDogodek(index) {
     dogodkiSlides.forEach((slide, i) => {
       slide.classList.remove('active');
-      if (i === index) slide.classList.add('active');
     });
+    dogodkiSlides[index].classList.add('active');
+    posodobiDogodekOpis(index);
   }
 
   function nextDogodek() {
@@ -267,7 +203,7 @@
 
   function resetDogodekInterval() {
     clearInterval(dogodkiInterval);
-    dogodkiInterval = setInterval(nextDogodek, 6000);
+    dogodkiInterval = setInterval(nextDogodek, 12000);
   }
 
   dogodkiNextBtn.addEventListener('click', () => {
@@ -279,6 +215,190 @@
     prevDogodek();
     resetDogodekInterval();
   });
+
+  showDogodek(dogodkiCurrent);
+</script>
+  <!-- MLINSKO KOLO -->
+ 
+  <!-- KMET -->
+  <div class="css-farmer">
+    <div class="head"></div>
+    <div class="body"></div>
+  </div>
+
+  <style>
+    .aktivnosti-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('fotografije/ozadje-kosir.png') center center / cover no-repeat;
+      opacity: 0.4;
+      z-index: 0;
+    }
+    .logo-clicked {
+      transform: scale(10);
+      transition: transform 0.5s ease;
+      transform-origin: center center;
+    }
+  </style>
+<!-- 4) Aktivnosti v naravi -->
+<section class="aktivnosti-section" style="position: relative; z-index: 1;">
+  <div class="container">
+    <h2>Poišči navdih</h2>
+    <p class="subtitle">Odkrij lepote </p>
+
+    <div class="aktivnosti-grid">
+      <div class="aktivnosti-card">
+        <a href="tehnicna.html">
+          <img src="fotografije/samostan.png" alt="Dediščina">
+          <p>Kapucinski samostan</p>
+        </a>
+      </div>
+      <div class="aktivnosti-card">
+        <a href="povzdviguj.html">
+          <img src="fotografije/kofetarica.avif" alt="Kraji">
+          <p>Na kapučinu</p>
+        </a>
+      </div>
+      <div class="aktivnosti-card">
+        <a href="dogodki.html">
+          <img src="fotografije/razstava.png" alt="Ljudje">
+          <p>Razstave</p>
+        </a>
+      </div>
+      <div class="aktivnosti-card">
+        <a href="mlinarstvo.html">
+          <img src="fotografije/vozicek.jpg" alt="Podnebje">
+          <p>Naši rokodelci</p>
+        </a>
+      </div>
+      <div class="aktivnosti-card">
+        <a href="pasjon.html">
+          <img src="fotografije/pasjon.jpg" alt="Lokalni produkti in spominki">
+          <p>Škofjeloški pasijon</p>
+        </a>
+      </div>
+      <div class="aktivnosti-card">
+        <a href="povzdviguj.html">
+          <img src="fotografije/star vrt.png" alt="Zelena destinacija">
+          <p>Med vrtovi</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- mail -->
+<section class="kontakt-wrapper">
+  <div class="kontakt-levo">
+    <h2>Pišite nam</h2>
+    <p class="subtitle">VESELI BOMO VAŠEGA ODZIVA</p>
+    <form class="kontakt-form" action="mailto:info@kosirjevmlin.si" method="post" enctype="text/plain">
+      <input type="text" name="ime" placeholder="Ime" required>
+      <input type="email" name="email" placeholder="Vaš mail" required>
+      <textarea name="sporocilo" placeholder="Sporočilo" required></textarea>
+      <button type="submit">POŠLJI</button>
+    </form>
+  </div>
+  <div class="kontakt-desno">
+    <img src="fotografije/zravnmail.png" alt="Koširjev mlin" />
+  </div>
+</section>
+
+  <!-- 5) Footer -->
+  <footer class="footer-banner">
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Stiki</h4>
+        <ul>
+          <li>Kapucinski trg 25, Škofja Loka</li>
+          <li>T: +386 31 330 436</li>
+          <li><a href="mailto:info@kosirjevmlin.si">info@kosirjevmlin.si</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Viri</h4>
+        <ul>
+          <li>Diplomske naloge</li>
+          <li><a href="#">Vidic</a></li>
+          <li><a href="https://repozitorij.uni-lj.si/IzpisGradiva.php?id=148369&lang=slv">Mali</a></li>
+        </ul>
+      </div>
+      <div class="footer-col social">
+        <h4>Sledite nam</h4>
+        <a href="https://www.facebook.com/people/Ko%C5%A1irjev-mlin-%C5%A0kofja-Loka/61578095127136/"><i class="fab fa-facebook-f" style="color: var(--txt); margin-right: 1rem;"></i></a>
+        <a href="#"><i class="fab fa-instagram" style="color: var(--txt);"></i></a>
+      </div>
+      <div class="footer-col">
+        <h4>Izdelava strani</h4>
+        <ul>
+          <li>Luka Ilovar</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+ <script>
+  const dogodkiSlides = document.querySelectorAll('.carousel-slides .carousel-slide');
+  const dogodkiNextBtn = document.querySelector('.carousel-next');
+  const dogodkiPrevBtn = document.querySelector('.carousel-prev');
+  let dogodkiCurrent = 0;
+  let dogodkiInterval = setInterval(nextDogodek, 12000);
+
+  const dogodkiOpisData = [
+    {
+      naslov: 'Razstava Sledi Koširjeve dediščine – 8. 9. 2025',
+      opis: 'Ob prazniku Malega šmarna bo v Crngrobu odprtje razstave, posvečene Koširjevi domačiji in njenemu utripu nekoč.'
+    },
+    {
+      naslov: 'Mlini na Slovenskem – 4. 10. 2025',
+      opis: 'Mlinarska dediščina odseva kulturno identiteto kraja ter prispeva arhitekturno in krajinsko vrednost okolju.'
+    }
+  ];
+
+  function posodobiDogodekOpis(index) {
+    const opisContainer = document.getElementById('dogodekOpis');
+    opisContainer.innerHTML = `
+      <h3>${dogodkiOpisData[index].naslov}</h3>
+      <p>${dogodkiOpisData[index].opis}</p>
+      <a href="${index === 0 ? 'razstava-kosir.html' : 'razstava-mlin.html'}" class="btn">VEČ</a>
+    `;
+  }
+
+  function showDogodek(index) {
+    dogodkiSlides.forEach((slide, i) => {
+      slide.classList.remove('active');
+    });
+    dogodkiSlides[index].classList.add('active');
+    posodobiDogodekOpis(index);
+  }
+
+  function nextDogodek() {
+    dogodkiCurrent = (dogodkiCurrent + 1) % dogodkiSlides.length;
+    showDogodek(dogodkiCurrent);
+  }
+
+  function prevDogodek() {
+    dogodkiCurrent = (dogodkiCurrent - 1 + dogodkiSlides.length) % dogodkiSlides.length;
+    showDogodek(dogodkiCurrent);
+  }
+
+  function resetDogodekInterval() {
+    clearInterval(dogodkiInterval);
+    dogodkiInterval = setInterval(nextDogodek, 12000);
+  }
+
+  dogodkiNextBtn.addEventListener('click', () => {
+    nextDogodek();
+    resetDogodekInterval();
+  });
+
+  dogodkiPrevBtn.addEventListener('click', () => {
+    prevDogodek();
+    resetDogodekInterval();
+  });
+
+  showDogodek(dogodkiCurrent);
  </script>
 <script>
   const heroSlides = document.querySelectorAll('.hero-slider .slide');
@@ -301,6 +421,49 @@
   prevBtn.addEventListener('click', () => {
     currentSlide = (currentSlide - 1 + heroSlides.length) % heroSlides.length;
     showSlide(currentSlide);
+  });
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const logo = document.querySelector('.logo img');
+    if (logo) {
+      logo.addEventListener('click', function () {
+        if (!logo.classList.contains('logo-clicked')) {
+          logo.classList.add('logo-clicked');
+        } else {
+          logo.classList.remove('logo-clicked');
+        }
+      });
+    }
+  });
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const path = window.location.pathname.split('/').pop();
+
+    const aktivnaMapa = {
+      'index.html': 'Domov',
+      '': 'Domov',
+      'zgodovina.html': 'Spoznaj',
+      'utrinki-dediscina.html': 'Spoznaj',
+      'povzdviguj.html': 'Doživi',
+      'pasjon.html': 'Doživi',
+      'mlinarstvo.html': 'Odkrij',
+      'slikar.html': 'Odkrij',
+      'arhitektura.html': 'Odkrij',
+      'tehnicna.html': 'Odkrij',
+      'dogodki.html': 'Dogodki'
+    };
+
+    const aktivna = aktivnaMapa[path];
+
+    document.querySelectorAll('.main-nav > ul > li > a').forEach(link => {
+      if (link.textContent.trim() === aktivna) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
   });
 </script>
 </body>
